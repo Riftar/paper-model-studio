@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fold a cube and a gabled house in 3D and watch their seams meet.">
+<link rel="icon" href="data:,">
+<title>Fold a house · Paper Model Studio</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #f5f3eb;
+  --sheet: #fffdf6;
+  --ink: #233831;
+  --muted: #50645c;
+  --rule: #cfd6cb;
+  --green: #255a4a;
+  --green-dark: #164436;
+  --soft: #e7eee4;
+  --orange: #f1a364;
+  --stage: #193630;
+  --stage-grid: #426358;
+  --stage-ink: #f0f1df;
+  --stage-muted: #a9c4b5;
+  --serif: Charter, Georgia, serif;
+  --sans: system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--surface); color: var(--ink); font: 15px/1.5 var(--sans); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; font-family: var(--serif); font-weight: 700; }
+h1 { font-size: clamp(39px, 5.1vw, 67px); letter-spacing: -.047em; line-height: 1; }
+h2 { font-size: 28px; letter-spacing: -.028em; line-height: 1.15; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1184px, calc(100% - 64px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--rule); }
+.top-inner { min-height: 63px; display: flex; align-items: center; gap: 10px; font-weight: 690; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
+.brand:hover { text-decoration: underline; }
+.shape-choice { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.shape-choice select { min-height: 38px; max-width: 150px; padding: 0 7px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); font: 600 13px var(--sans); }
+.brand-icon { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--green); border-radius: 4px; color: var(--green); }
+.brand-icon::before { content: ""; width: 10px; height: 10px; border: 1px solid; transform: rotate(30deg) skew(-15deg); }
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-block: 36px 24px; }
+.intro p { max-width: 31ch; color: var(--muted); padding-bottom: 3px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(240px, 1fr); gap: 20px; padding-bottom: 30px; align-items: start; }
+.viewer, .details { min-width: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+.viewer { overflow: hidden; }
+.view { position: relative; background: var(--stage); color: var(--stage-ink); }
+canvas { display: block; width: 100%; height: clamp(330px, min(39vw, calc(100svh - 292px)), 485px); cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+canvas:focus-visible { outline-color: var(--orange); outline-offset: -4px; }
+.view-label, .angle { position: absolute; top: 14px; z-index: 1; }
+.view-label { left: 16px; pointer-events: none; }
+.view-label strong, .view-label span { display: block; }
+.view-label strong { font-size: 13px; }
+.view-label span { color: var(--stage-muted); font-size: 12px; margin-top: 2px; }
+.angle { right: 14px; }
+.angle button { min-height: 38px; padding: 0 10px; border: 1px solid var(--stage-grid); border-radius: 6px; background: var(--stage); color: var(--stage-ink); font-size: 13px; font-weight: 600; }
+.angle button:hover, .angle button:active { background: var(--stage-grid); }
+.angle button:focus-visible { outline-color: var(--orange); }
+.legend { position: absolute; bottom: 12px; left: 16px; display: flex; align-items: center; gap: 7px; color: var(--stage-muted); font-size: 12px; pointer-events: none; }
+.legend i { width: 17px; border-top: 2px solid var(--orange); }
+.transport { padding: 16px 18px 17px; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.transport button { min-height: 42px; padding: 0 13px; border: 1px solid var(--rule); border-radius: 7px; color: var(--ink); background: var(--sheet); font-weight: 645; }
+.transport button:hover, .transport button:active { background: var(--soft); }
+.transport .play { min-width: 106px; background: var(--green); border-color: var(--green); color: var(--sheet); }
+.transport .play:hover, .transport .play:active { background: var(--green-dark); }
+.scrub { display: grid; grid-template-columns: minmax(0, 1fr) 46px; column-gap: 7px; align-items: center; }
+.scrub input { width: 100%; min-width: 0; min-height: 38px; accent-color: var(--green); margin: 1px 0 0; }
+.scrub output, .limit-labels { font: 12px var(--mono); }
+.scrub output { color: var(--green-dark); text-align: right; }
+.limit-labels { display: flex; justify-content: space-between; color: var(--muted); padding-inline: 1px; }
+.details { padding: 18px; }
+.steps { display: grid; gap: 4px; padding: 0; margin: 12px 0 16px; list-style: none; }
+.step { width: 100%; min-height: 56px; display: grid; text-align: left; grid-template-columns: 28px minmax(0,1fr); column-gap: 10px; align-items: center; padding: 7px; border: 1px solid transparent; border-radius: 7px; color: var(--ink); background: var(--sheet); }
+.step:hover, .step:active { background: var(--soft); }
+.step[aria-current="step"] { border-color: var(--rule); background: var(--soft); }
+.step .index { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; font: 12px var(--mono); color: var(--green-dark); }
+.step[data-done="true"] .index { background: var(--green); color: var(--sheet); border-color: var(--green); }
+.step strong { display: block; font-size: 14px; }
+.step small { display: block; color: var(--muted); font-size: 12px; }
+.reading { border-top: 1px solid var(--rule); padding-top: 15px; }
+.reading dt { font-weight: 670; font-size: 14px; }
+.reading dd { font: 25px/1.3 var(--mono); margin-top: 2px; color: var(--green-dark); }
+.verification { margin-top: 5px; color: var(--muted); min-height: 36px; font-size: 13px; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-top: 4px; font-size: 13px; }
+.check input { accent-color: var(--green); width: 16px; height: 16px; margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0; }
+@media (max-width: 910px) {
+  .wrap { width: calc(100% - 44px); }
+  .workspace { grid-template-columns: minmax(0, 2fr) minmax(205px, 1fr); gap: 14px; }
+  .details { padding: 14px; }
+}
+@media (max-width: 690px) {
+  .wrap { width: calc(100% - 26px); }
+  .intro { display: block; padding-block: 22px 16px; }
+  .intro p { margin-top: 7px; padding: 0; max-width: 35ch; }
+  .top-inner { min-height: 54px; }
+  .brand { font-size: 14px; gap: 6px; }
+  .shape-choice { gap: 5px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  canvas { height: clamp(285px, 80vw, 385px); }
+  .transport { padding: 11px 10px 12px; gap: 6px; }
+  .transport button { min-height: 38px; padding-inline: 8px; font-size: 13px; }
+  .transport .play { min-width: 77px; }
+  .scrub { grid-template-columns: minmax(0,1fr) 37px; gap: 4px; }
+  .scrub input { min-height: 35px; }
+  .scrub output, .limit-labels { font-size: 11px; }
+}
+@media (max-width: 355px) {
+  .shape-choice > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .transport { grid-template-columns: auto 1fr; }
+  .transport .scrub { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"></span>Paper Model Studio</a>
+  <label class="shape-choice" for="shape"><span>Shape</span>
+    <select id="shape">
+      <option value="house" selected>Gabled house</option>
+      <option value="cube">Cube</option>
+    </select>
+  </label>
+</div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">Fold a house</h1>
+    <p id="intro-copy">Fold the gable walls upright, then watch the two roof panels meet at the ridge.</p>
+  </section>
+  <div class="workspace">
+    <section class="viewer" aria-label="Interactive folding view">
+      <div class="view">
+        <div class="view-label"><strong id="model-size">40 × 48 × 46 mm</strong><span id="orbit-instructions">Drag or use arrow keys to orbit</span></div>
+        <div class="angle"><button type="button" id="camera-reset">Reset camera</button></div>
+        <canvas id="model" tabindex="0" aria-label="3D folding model" aria-describedby="orbit-instructions"></canvas>
+        <div class="legend"><i aria-hidden="true"></i>Active hinge</div>
+      </div>
+      <div class="transport" aria-label="Fold playback controls">
+        <button type="button" id="play" class="play">Play fold</button>
+        <button type="button" id="reset">Flat</button>
+        <div class="scrub">
+          <label for="progress" class="sr-only">Fold progress</label>
+          <input type="range" id="progress" min="0" max="1000" value="0" step="1">
+          <output id="percent" for="progress">0%</output>
+          <div class="limit-labels" aria-hidden="true"><span>Flat</span><span>Folded</span></div>
+        </div>
+      </div>
+    </section>
+    <aside class="details" aria-labelledby="sequence-title">
+      <h2 id="sequence-title">Fold sequence</h2>
+      <ol class="steps">
+        <li><button type="button" class="step" data-end=".30"><span class="index" aria-hidden="true">1</span><span><strong>Raise the gables</strong><small>Front and back walls</small></span></button></li>
+        <li><button type="button" class="step" data-end=".64"><span class="index" aria-hidden="true">2</span><span><strong>Raise the side walls</strong><small>Left and right</small></span></button></li>
+        <li><button type="button" class="step" data-end="1"><span class="index" aria-hidden="true">3</span><span><strong>Meet at the ridge</strong><small>Both roof panels fold 45°</small></span></button></li>
+      </ol>
+      <dl class="reading"><dt>Largest seam gap</dt><dd id="gap">Loading…</dd></dl>
+      <p id="verification" class="verification"></p>
+      <label class="check"><input id="show-gap" type="checkbox"> Show widest gap</label>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </aside>
+  </div>
+  <noscript><p>Enable JavaScript to explore the fold.</p></noscript>
+</main>
+
+<script id="fold-engine">
+"use strict";
+
+const HALF = 20;
+const RIGHT_ANGLE = Math.PI / 2;
+const X = [1, 0, 0], Y = [0, 1, 0];
+const rect = (left, bottom, right, top) => [[left, bottom, 0], [right, bottom, 0],
+                                            [right, top, 0], [left, top, 0]];
+
+// Every hinge axis and face is defined in the common flat-net coordinates.
+const base = (corners) => ({name: "Base", parent: -1, corners, color: "#f4e5ba"});
+const panel = (name, corners, parent, axis, pivot, angle, start, end, color) =>
+  ({name, corners, parent, axis, pivot, angle, start, end, color});
+const cube = {
+  name: "cube", title: "Fold a cube", size: "40 mm cube",
+  intro: "Follow five hinges from a flat paper net to a closed 40 mm cube.",
+  steps: [["Raise the first walls", "Back and left", .34],
+          ["Raise the other walls", "Front and right", .68],
+          ["Close the lid", "Top panel", 1]],
+  faces: [
+    base(rect(-20, -20, 20, 20)),
+    panel("Back", rect(-20, 20, 20, 60), 0, X, [0, 20, 0], RIGHT_ANGLE, 0, .34, "#e6c997"),
+    panel("Left", rect(-60, -20, -20, 20), 0, Y, [-20, 0, 0], RIGHT_ANGLE, 0, .34, "#e6c997"),
+    panel("Front", rect(-20, -60, 20, -20), 0, X, [0, -20, 0], -RIGHT_ANGLE, .34, .68, "#c9d6b8"),
+    panel("Right", rect(20, -20, 60, 20), 0, Y, [20, 0, 0], -RIGHT_ANGLE, .34, .68, "#c9d6b8"),
+    panel("Lid", rect(60, -20, 100, 20), 4, Y, [60, 0, 0], -RIGHT_ANGLE, .68, 1, "#f7eac5"),
+  ],
+};
+
+const HALF_DEPTH = 24;
+const WALL = 26;
+const RISE = 20;
+const EAVE = HALF + WALL;
+const RIDGE = HALF_DEPTH + WALL + RISE;
+const ROOF_WIDTH = Math.hypot(HALF, RISE);
+const ROOF_FOLD = Math.atan2(HALF, RISE);
+const house = {
+  name: "gabled house", title: "Fold a house", size: "40 × 48 × 46 mm",
+  intro: "Fold the gable walls upright, then watch the two roof panels meet at the ridge.",
+  steps: [["Raise the gables", "Front and back walls", .30],
+          ["Raise the side walls", "Left and right", .64],
+          ["Meet at the ridge", "Both roof panels fold 45°", 1]],
+  faces: [
+    base(rect(-HALF, -HALF_DEPTH, HALF, HALF_DEPTH)),
+    panel("Back gable", [[-HALF, HALF_DEPTH, 0], [HALF, HALF_DEPTH, 0],
+      [HALF, HALF_DEPTH + WALL, 0], [0, RIDGE, 0], [-HALF, HALF_DEPTH + WALL, 0]],
+      0, X, [0, HALF_DEPTH, 0], RIGHT_ANGLE, 0, .30, "#ead3a6"),
+    panel("Front gable", [[-HALF, -HALF_DEPTH - WALL, 0], [0, -RIDGE, 0],
+      [HALF, -HALF_DEPTH - WALL, 0], [HALF, -HALF_DEPTH, 0], [-HALF, -HALF_DEPTH, 0]],
+      0, X, [0, -HALF_DEPTH, 0], -RIGHT_ANGLE, 0, .30, "#ead3a6"),
+    panel("Left wall", rect(-EAVE, -HALF_DEPTH, -HALF, HALF_DEPTH),
+      0, Y, [-HALF, 0, 0], RIGHT_ANGLE, .30, .64, "#e0d9b5"),
+    panel("Right wall", rect(HALF, -HALF_DEPTH, EAVE, HALF_DEPTH),
+      0, Y, [HALF, 0, 0], -RIGHT_ANGLE, .30, .64, "#e0d9b5"),
+    panel("Left roof", rect(-EAVE - ROOF_WIDTH, -HALF_DEPTH, -EAVE, HALF_DEPTH),
+      3, Y, [-EAVE, 0, 0], ROOF_FOLD, .64, 1, "#e1a478"),
+    panel("Right roof", rect(EAVE, -HALF_DEPTH, EAVE + ROOF_WIDTH, HALF_DEPTH),
+      4, Y, [EAVE, 0, 0], -ROOF_FOLD, .64, 1, "#df986c"),
+  ],
+};
+const models = {house, cube};
+
+const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
+const subtract = (a, b) => a.map((value, i) => value - b[i]);
+const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+const cross = ([x, y, z], [u, v, w]) => [y * w - z * v, z * u - x * w, x * v - y * u];
+const distance = (a, b) => Math.hypot(...subtract(a, b));
+
+function rotateAbout(point, pivot, axis, angle) {
+  const local = subtract(point, pivot);
+  const perpendicular = cross(axis, local);
+  const parallel = dot(axis, local);
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return local.map((value, i) =>
+    pivot[i] + value * c + perpendicular[i] * s + axis[i] * parallel * (1 - c));
+}
+
+function foldAt(shape, progress) {
+  const {faces} = shape;
+  const angles = faces.map(face => face.parent < 0 ? 0 : face.angle *
+    clamp((progress - face.start) / (face.end - face.start), 0, 1));
+  return faces.map((face, index) => face.corners.map(original => {
+    let point = original;
+    for (let panel = index; faces[panel].parent >= 0; panel = faces[panel].parent) {
+      const {pivot, axis} = faces[panel];
+      point = rotateAbout(point, pivot, axis, angles[panel]);
+    }
+    return point;
+  }));
+}
+
+const vertexKey = coordinates => coordinates.map(value => Math.round(value * 1000)).join(",");
+const edgeKey = (a, b) => [vertexKey(a), vertexKey(b)].sort().join("|");
+
+function makeEdges(shape) {
+  const solid = foldAt(shape, 1);
+  const groups = new Map();
+  solid.forEach((vertices, face) => vertices.forEach((point, index) => {
+    const next = (index + 1) % vertices.length;
+    const key = edgeKey(point, vertices[next]);
+    const edge = {face, index, next, start: vertexKey(point)};
+    const pair = groups.get(key) || [];
+    pair.push(edge);
+    groups.set(key, pair);
+  }));
+  return [...groups.values()].map(pair => {
+    if (pair.length !== 2) throw new Error("Every solid edge must belong to two faces.");
+    const [first, second] = pair;
+    const flatA = shape.faces[first.face].corners, flatB = shape.faces[second.face].corners;
+    return {
+      first, second, reverse: first.start !== second.start,
+      hinge: edgeKey(flatA[first.index], flatA[first.next]) === edgeKey(flatB[second.index], flatB[second.next]),
+    };
+  });
+}
+
+for (const shape of Object.values(models)) {
+  shape.edges = makeEdges(shape);
+  shape.seams = shape.edges.filter(edge => !edge.hinge).length;
+}
+
+function measure(shape, folded) {
+  let value = 0, endpoints = null, kind = null, hingeGap = 0;
+  for (const {first, second, reverse, hinge} of shape.edges) {
+    const a = folded[first.face], b = folded[second.face];
+    const pairs = [[a[first.index], b[reverse ? second.next : second.index]],
+                   [a[first.next], b[reverse ? second.index : second.next]]];
+    for (const [from, to] of pairs) {
+      const gap = distance(from, to);
+      if (hinge) hingeGap = Math.max(hingeGap, gap);
+      else if (gap > value) {
+        value = gap;
+        endpoints = [from, to];
+        kind = [shape.faces[first.face].name, shape.faces[second.face].name];
+      }
+    }
+  }
+  return {value, endpoints, kind, hingeGap};
+}
+</script>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const canvas = $("model");
+const drawing = canvas.getContext("2d");
+const slider = $("progress");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const steps = Array.from(document.querySelectorAll(".step"));
+const initialCamera = {yaw: .55, elevation: .59};
+const duration = 4300;
+let camera = {...initialCamera};
+let shape = models.house;
+let progress = 0;
+let activeAnimation = 0;
+let previousTime = null;
+let pointer = null;
+
+function palette(token) {
+  return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+}
+const colors = {
+  stage: palette("--stage"), grid: palette("--stage-grid"),
+  accent: palette("--orange"), text: palette("--stage-ink"),
+};
+const mono = palette("--mono");
+
+function cameraPoint([x, y, z]) {
+  const c = Math.cos(camera.yaw), s = Math.sin(camera.yaw);
+  const e = Math.cos(camera.elevation), f = Math.sin(camera.elevation);
+  const across = c * x + s * y;
+  const along = -s * x + c * y;
+  return [across, -(f * along + e * z), -e * along + f * z];
+}
+
+function line(points, color, width, dash = []) {
+  drawing.beginPath();
+  drawing.setLineDash(dash);
+  points.forEach(([x, y], i) => i ? drawing.lineTo(x, y) : drawing.moveTo(x, y));
+  drawing.strokeStyle = color;
+  drawing.lineWidth = width;
+  drawing.stroke();
+  drawing.setLineDash([]);
+}
+
+function shade(hex, light) {
+  const channels = [1, 3, 5].map(offset => Math.round(parseInt(hex.slice(offset, offset + 2), 16) * light));
+  return "rgb(" + channels.join(",") + ")";
+}
+
+function render(folded, gap) {
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(height * ratio);
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+  drawing.setTransform(ratio, 0, 0, ratio, 0, 0);
+  drawing.fillStyle = colors.stage;
+  drawing.fillRect(0, 0, width, height);
+
+  const faces = folded.map(corners => corners.map(cameraPoint));
+  const all = faces.flat();
+  const minX = Math.min(...all.map(point => point[0])), maxX = Math.max(...all.map(point => point[0]));
+  const minY = Math.min(...all.map(point => point[1])), maxY = Math.max(...all.map(point => point[1]));
+  const scale = Math.min(width * .77 / Math.max(22, maxX - minX),
+                         height * .67 / Math.max(22, maxY - minY),
+                         Math.min(width, height) * .0125);
+  const centerX = width / 2 - scale * (minX + maxX) / 2;
+  const centerY = height * .53 - scale * (minY + maxY) / 2;
+  const screen = ([x, y]) => [centerX + x * scale, centerY + y * scale];
+  const project = point => screen(cameraPoint(point));
+
+  drawing.save();
+  drawing.globalAlpha = .43;
+  for (let coordinate = -160; coordinate <= 160; coordinate += 10) {
+    line([project([coordinate, -160, -1]), project([coordinate, 160, -1])], colors.grid, .6);
+    line([project([-160, coordinate, -1]), project([160, coordinate, -1])], colors.grid, .6);
+  }
+  drawing.restore();
+
+  const order = faces.map((points, index) => ({
+    index, depth: points.reduce((sum, point) => sum + point[2], 0) / points.length,
+  })).sort((a, b) => a.depth - b.depth);
+  for (const {index} of order) {
+    const corners = folded[index];
+    const normal = cross(subtract(corners[1], corners[0]), subtract(corners[2], corners[0]));
+    const illumination = .79 + .19 * Math.abs(dot(normal, [.33, -.43, .84])) / Math.hypot(...normal);
+    const points = faces[index].map(screen);
+    drawing.beginPath();
+    points.forEach(([x, y], i) => i ? drawing.lineTo(x, y) : drawing.moveTo(x, y));
+    drawing.closePath();
+    drawing.fillStyle = shade(shape.faces[index].color, illumination);
+    drawing.fill();
+    drawing.strokeStyle = "#394c39";
+    drawing.lineWidth = 1.1;
+    drawing.stroke();
+
+    const signedArea = points.reduce((sum, [x, y], i) => {
+      const [nx, ny] = points[(i + 1) % points.length];
+      return sum + x * ny - nx * y;
+    }, 0) / 2;
+    if (Math.abs(signedArea) > 1000) {
+      const [lx, ly] = points.reduce(([x, y], [px, py]) => [x + px / points.length, y + py / points.length], [0, 0]);
+      drawing.font = (width < 500 ? "11px " : "13px ") + mono;
+      const label = shape.faces[index].name;
+      const halfWidth = drawing.measureText(label).width / 2 + 3;
+      const box = [[lx - halfWidth, ly - 8], [lx + halfWidth, ly - 8],
+                   [lx + halfWidth, ly + 8], [lx - halfWidth, ly + 8]];
+      const winding = Math.sign(signedArea);
+      const fits = box.every(([bx, by]) => points.every(([x, y], i) => {
+        const [nx, ny] = points[(i + 1) % points.length];
+        return winding * ((nx - x) * (by - y) - (ny - y) * (bx - x)) >= 0;
+      }));
+      if (fits) {
+        drawing.fillStyle = "#273b30";
+        drawing.textAlign = "center";
+        drawing.textBaseline = "middle";
+        drawing.fillText(label, lx, ly);
+      }
+    }
+  }
+
+  if (progress < 1) {
+    for (const {hinge, first, second} of shape.edges) {
+      if (!hinge) continue;
+      const child = shape.faces[Math.max(first.face, second.face)];
+      if (progress < child.start || progress >= child.end) continue;
+      const vertices = folded[first.face];
+      line([project(vertices[first.index]), project(vertices[first.next])], colors.accent, 3);
+    }
+  }
+  if ($("show-gap").checked && gap.value > .1) {
+    const points = gap.endpoints.map(project);
+    line(points, colors.accent, 2, [6, 5]);
+    for (const [x, y] of points) {
+      drawing.beginPath();
+      drawing.arc(x, y, 4, 0, Math.PI * 2);
+      drawing.fillStyle = colors.accent;
+      drawing.fill();
+    }
+  }
+}
+
+function setProgress(value) {
+  progress = clamp(value, 0, 1);
+  const folded = foldAt(shape, progress);
+  const seam = measure(shape, folded);
+  const percent = Math.round(progress * 100);
+  slider.value = Math.round(progress * 1000);
+  slider.setAttribute("aria-valuetext", percent + "% folded");
+  $("percent").value = percent + "%";
+  $("gap").textContent = seam.value.toFixed(2) + " mm";
+  $("verification").textContent = progress === 1
+    ? (seam.value <= .1 ? "All " + shape.seams + " cut seams meet." : "A seam is still open.")
+    : $("show-gap").checked && seam.kind
+      ? seam.kind.join(" and ") + " have the widest gap."
+      : shape.seams + " cut seams close as the model folds.";
+  canvas.setAttribute("aria-label", "3D " + shape.name + " model, " + percent + "% folded");
+  steps.forEach(step => {
+    const end = Number(step.dataset.end);
+    step.dataset.done = String(progress >= end);
+    step.removeAttribute("aria-current");
+  });
+  const current = steps.find(step => progress < Number(step.dataset.end));
+  if (current) current.setAttribute("aria-current", "step");
+  render(folded, seam);
+}
+
+function refreshPlayLabel() {
+  $("play").textContent = activeAnimation ? "Pause" : reduced.matches ? "Next fold" : progress === 1 ? "Replay" : "Play fold";
+}
+
+function stop() {
+  cancelAnimationFrame(activeAnimation);
+  activeAnimation = 0;
+  previousTime = null;
+  refreshPlayLabel();
+}
+
+function seek(value, announce = false) {
+  const wasClosed = progress === 1;
+  stop();
+  setProgress(value);
+  refreshPlayLabel();
+  if (announce && progress === 1 && !wasClosed) $("announcement").textContent = $("verification").textContent;
+  else if (progress < 1) $("announcement").textContent = "";
+}
+
+function playFrame(now) {
+  if (previousTime !== null) {
+    const elapsed = Math.min(100, now - previousTime);
+    if (progress + elapsed / duration >= 1) {
+      seek(1, true);
+      return;
+    }
+    setProgress(progress + elapsed / duration);
+  }
+  previousTime = now;
+  activeAnimation = requestAnimationFrame(playFrame);
+}
+
+function selectShape(key) {
+  shape = models[key];
+  $("shape").value = key;
+  $("title").textContent = shape.title;
+  document.title = shape.title + " · Paper Model Studio";
+  $("intro-copy").textContent = shape.intro;
+  $("model-size").textContent = shape.size;
+  steps.forEach((button, index) => {
+    const [title, note, end] = shape.steps[index];
+    button.querySelector("strong").textContent = title;
+    button.querySelector("small").textContent = note;
+    button.dataset.end = end;
+  });
+  seek(0);
+}
+
+$("shape").addEventListener("change", event => selectShape(event.currentTarget.value));
+$("play").addEventListener("click", () => {
+  if (activeAnimation) {
+    stop();
+    return;
+  }
+  if (reduced.matches) {
+    const next = steps.find(step => Number(step.dataset.end) > progress);
+    seek(next ? Number(next.dataset.end) : 0, true);
+    return;
+  }
+  if (progress === 1) seek(0);
+  activeAnimation = requestAnimationFrame(playFrame);
+  refreshPlayLabel();
+});
+$("reset").addEventListener("click", () => seek(0));
+slider.addEventListener("input", () => seek(slider.valueAsNumber / 1000, true));
+steps.forEach(step => step.addEventListener("click", () => seek(Number(step.dataset.end), true)));
+$("show-gap").addEventListener("change", () => setProgress(progress));
+$("camera-reset").addEventListener("click", () => {
+  camera = {...initialCamera};
+  setProgress(progress);
+});
+
+function orbit(dx, dy) {
+  camera.yaw += dx;
+  camera.elevation = clamp(camera.elevation + dy, .15, 1.46);
+  setProgress(progress);
+}
+canvas.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  canvas.setPointerCapture(event.pointerId);
+  pointer = {x: event.clientX, y: event.clientY};
+});
+canvas.addEventListener("pointermove", event => {
+  if (!pointer || !canvas.hasPointerCapture(event.pointerId)) return;
+  orbit((event.clientX - pointer.x) * .009, -(event.clientY - pointer.y) * .008);
+  pointer = {x: event.clientX, y: event.clientY};
+});
+canvas.addEventListener("lostpointercapture", () => { pointer = null; });
+canvas.addEventListener("keydown", event => {
+  const delta = {ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  orbit(...delta);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+reduced.addEventListener("change", stop);
+new ResizeObserver(() => setProgress(progress)).observe(canvas);
+const requestedShape = new URLSearchParams(location.search).get("shape");
+selectShape(requestedShape === "cube" ? "cube" : "house");
+</script>
+</body>
+</html>

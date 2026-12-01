@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>Gabled workshop · A4 cut and fold pattern</title>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #202d29; }
+    .label, .seam { font-size: 2.5px; text-anchor: middle; dominant-baseline: central; }
+    .seam { font-weight: bold; }
+    .cut, .fold { fill: none; stroke: #202d29; stroke-width: .35; stroke-linejoin: round; }
+    .fold { stroke-dasharray: 1.5 1.1; }
+  </style>
+  <rect width="210" height="297" fill="white"/>
+  <text x="13" y="17" font-size="3">PAPER MODEL STUDIO</text>
+  <text x="13" y="29" font-size="8" font-weight="bold">Gabled workshop</text>
+  <text x="13" y="37" font-size="3.2">A4 · Print at 100% and check the scale bar.</text>
+  <polygon fill="#f6edd7" points="81.5,165.5 121.5,165.5 121.5,117.5 81.5,117.5"/>
+  <polygon fill="#f6edd7" points="81.5,117.5 121.5,117.5 121.5,91.5 101.5,71.5 81.5,91.5"/>
+  <polygon fill="#f6edd7" points="121.5,117.5 121.5,165.5 147.5,165.5 147.5,117.5"/>
+  <polygon fill="#f6edd7" points="121.5,165.5 81.5,165.5 81.5,191.5 101.5,211.5 121.5,191.5"/>
+  <polygon fill="#f6edd7" points="81.5,165.5 81.5,117.5 55.5,117.5 55.5,165.5"/>
+  <polygon fill="#efd0bc" points="147.5,117.5 147.5,165.5 175.78427,165.5 175.78427,117.5"/>
+  <polygon fill="#efd0bc" points="55.5,165.5 55.5,117.5 27.21573,117.5 27.21573,165.5"/>
+  <polygon fill="#f3f3ed" points="121.5,115 128.5,111.15 128.5,97.85 121.5,94"/>
+  <polygon fill="#f3f3ed" points="119.73223,89.73223 121.95962,82.06012 110.93988,71.04038 103.26777,73.26777"/>
+  <polygon fill="#f3f3ed" points="99.73223,73.26777 92.06012,71.04038 81.04038,82.06012 83.26777,89.73223"/>
+  <polygon fill="#f3f3ed" points="81.5,94 74.5,97.85 74.5,111.15 81.5,115"/>
+  <polygon fill="#f3f3ed" points="124,165.5 127.85,172.5 141.15,172.5 145,165.5"/>
+  <polygon fill="#f3f3ed" points="81.5,168 74.5,171.85 74.5,185.15 81.5,189"/>
+  <polygon fill="#f3f3ed" points="83.26777,193.26777 81.04038,200.93988 92.06012,211.95962 99.73223,209.73223"/>
+  <polygon fill="#f3f3ed" points="103.26777,209.73223 110.93988,211.95962 121.95962,200.93988 119.73223,193.26777"/>
+  <polygon fill="#f3f3ed" points="175.78427,163 182.78427,159.15 182.78427,123.85 175.78427,120"/>
+  <polyline class="fold" points="81.5,165.5 121.5,165.5"/>
+  <polyline class="fold" points="121.5,165.5 121.5,117.5"/>
+  <polyline class="fold" points="121.5,117.5 81.5,117.5"/>
+  <polyline class="fold" points="81.5,117.5 81.5,165.5"/>
+  <polyline class="fold" points="147.5,165.5 147.5,117.5"/>
+  <polyline class="fold" points="55.5,117.5 55.5,165.5"/>
+  <polyline class="cut" points="121.5,117.5 121.5,115 128.5,111.15 128.5,97.85 121.5,94 121.5,91.5"/>
+  <polyline class="fold" points="121.5,115 121.5,94"/>
+  <text class="seam" x="125" y="104.5">A</text>
+  <polyline class="cut" points="147.5,117.5 121.5,117.5"/>
+  <text class="seam" x="134.5" y="121">A</text>
+  <polyline class="cut" points="121.5,91.5 119.73223,89.73223 121.95962,82.06012 110.93988,71.04038 103.26777,73.26777 101.5,71.5"/>
+  <polyline class="fold" points="119.73223,89.73223 103.26777,73.26777"/>
+  <text class="seam" x="113.97487" y="79.02513">B</text>
+  <polyline class="cut" points="175.78427,117.5 147.5,117.5"/>
+  <text class="seam" x="161.64214" y="121">B</text>
+  <polyline class="cut" points="101.5,71.5 99.73223,73.26777 92.06012,71.04038 81.04038,82.06012 83.26777,89.73223 81.5,91.5"/>
+  <polyline class="fold" points="99.73223,73.26777 83.26777,89.73223"/>
+  <text class="seam" x="89.02513" y="79.02513">C</text>
+  <polyline class="cut" points="55.5,117.5 27.21573,117.5"/>
+  <text class="seam" x="41.35786" y="121">C</text>
+  <polyline class="cut" points="81.5,91.5 81.5,94 74.5,97.85 74.5,111.15 81.5,115 81.5,117.5"/>
+  <polyline class="fold" points="81.5,94 81.5,115"/>
+  <text class="seam" x="78" y="104.5">D</text>
+  <polyline class="cut" points="81.5,117.5 55.5,117.5"/>
+  <text class="seam" x="68.5" y="121">D</text>
+  <polyline class="cut" points="121.5,165.5 124,165.5 127.85,172.5 141.15,172.5 145,165.5 147.5,165.5"/>
+  <polyline class="fold" points="124,165.5 145,165.5"/>
+  <text class="seam" x="134.5" y="169">E</text>
+  <polyline class="cut" points="121.5,191.5 121.5,165.5"/>
+  <text class="seam" x="118" y="178.5">E</text>
+  <polyline class="cut" points="81.5,165.5 81.5,168 74.5,171.85 74.5,185.15 81.5,189 81.5,191.5"/>
+  <polyline class="fold" points="81.5,168 81.5,189"/>
+  <text class="seam" x="78" y="178.5">F</text>
+  <polyline class="cut" points="55.5,165.5 81.5,165.5"/>
+  <text class="seam" x="68.5" y="162">F</text>
+  <polyline class="cut" points="81.5,191.5 83.26777,193.26777 81.04038,200.93988 92.06012,211.95962 99.73223,209.73223 101.5,211.5"/>
+  <polyline class="fold" points="83.26777,193.26777 99.73223,209.73223"/>
+  <text class="seam" x="89.02513" y="203.97487">G</text>
+  <polyline class="cut" points="27.21573,165.5 55.5,165.5"/>
+  <text class="seam" x="41.35786" y="162">G</text>
+  <polyline class="cut" points="101.5,211.5 103.26777,209.73223 110.93988,211.95962 121.95962,200.93988 119.73223,193.26777 121.5,191.5"/>
+  <polyline class="fold" points="103.26777,209.73223 119.73223,193.26777"/>
+  <text class="seam" x="113.97487" y="203.97487">H</text>
+  <polyline class="cut" points="147.5,165.5 175.78427,165.5"/>
+  <text class="seam" x="161.64214" y="162">H</text>
+  <polyline class="cut" points="175.78427,165.5 175.78427,163 182.78427,159.15 182.78427,123.85 175.78427,120 175.78427,117.5"/>
+  <polyline class="fold" points="175.78427,163 175.78427,120"/>
+  <text class="seam" x="179.28427" y="141.5">I</text>
+  <polyline class="cut" points="27.21573,117.5 27.21573,165.5"/>
+  <text class="seam" x="30.71573" y="141.5">I</text>
+  <text class="label" x="101.5" y="141.5">Base</text>
+  <text class="label" x="101.5" y="97.9">Front gable</text>
+  <text class="label" x="134.5" y="141.5">Right wall</text>
+  <text class="label" x="101.5" y="185.1">Back gable</text>
+  <text class="label" x="68.5" y="141.5">Left wall</text>
+  <text class="label" x="161.64214" y="141.5">Right roof</text>
+  <text class="label" x="41.35786" y="141.5">Left roof</text>
+  <path class="cut" d="M13 251h10"/>
+  <text x="26" y="252" font-size="3.3">Cut</text>
+  <path class="fold" d="M49 251h10"/>
+  <text x="62" y="252" font-size="3.3">Score and fold</text>
+  <text x="113" y="252" font-size="3.3">Match each glue tab to its letter.</text>
+  <text x="13" y="265" font-size="3.3">Raise the gables and side walls. Glue the corners, then close the roof at the ridge.</text>
+  <path class="cut" d="M13 282v-3h50v3"/>
+  <text x="67" y="280.5" font-size="3">50 mm</text>
+</svg>

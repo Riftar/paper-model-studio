@@ -1,0 +1,35 @@
+# Paper Model Studio. Coordinates in millimeters, Z up.
+o gabled_workshop
+v -20 -24 0
+v 20 -24 0
+v 20 24 0
+v -20 24 0
+v -20 -24 26
+v 20 -24 26
+v 20 24 26
+v -20 24 26
+v 0 -24 46
+v 0 24 46
+g base
+f 4 3 2
+f 4 2 1
+g front_gable
+f 1 2 6
+f 1 6 9
+f 1 9 5
+g right_wall
+f 2 3 7
+f 2 7 6
+g back_gable
+f 3 4 8
+f 3 8 10
+f 3 10 7
+g left_wall
+f 4 1 5
+f 4 5 8
+g right_roof
+f 6 7 10
+f 6 10 9
+g left_roof
+f 8 5 9
+f 8 9 10

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>Hexagonal lookout · A4 cut and fold pattern</title>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #202d29; }
+    .label, .seam { font-size: 2.5px; text-anchor: middle; dominant-baseline: central; }
+    .seam { font-weight: bold; }
+    .cut, .fold { fill: none; stroke: #202d29; stroke-width: .35; stroke-linejoin: round; }
+    .fold { stroke-dasharray: 1.5 1.1; }
+  </style>
+  <rect width="210" height="297" fill="white"/>
+  <text x="13" y="17" font-size="3">PAPER MODEL STUDIO</text>
+  <text x="13" y="29" font-size="8" font-weight="bold">Hexagonal lookout</text>
+  <text x="13" y="37" font-size="3.2">A4 · Print at 100% and check the scale bar.</text>
+  <polygon fill="#dce7ef" points="28.44359,187.78461 40.44359,208.56922 64.44359,208.56922 76.44359,187.78461 64.44359,167 40.44359,167"/>
+  <polygon fill="#dce7ef" points="40.44359,167 64.44359,167 64.44359,109 40.44359,109"/>
+  <polygon fill="#dce7ef" points="64.44359,167 88.44359,167 88.44359,109 64.44359,109"/>
+  <polygon fill="#dce7ef" points="88.44359,167 112.44359,167 112.44359,109 88.44359,109"/>
+  <polygon fill="#dce7ef" points="112.44359,167 136.44359,167 136.44359,109 112.44359,109"/>
+  <polygon fill="#dce7ef" points="136.44359,167 160.44359,167 160.44359,109 136.44359,109"/>
+  <polygon fill="#dce7ef" points="160.44359,167 184.44359,167 184.44359,109 160.44359,109"/>
+  <polygon fill="#dce7ef" points="136.44359,67.43078 112.44359,67.43078 100.44359,88.21539 112.44359,109 136.44359,109 148.44359,88.21539"/>
+  <polygon fill="#f3f3ed" points="29.69359,189.94967 25.55641,196.78387 31.20641,206.56996 39.19359,206.40416"/>
+  <polygon fill="#f3f3ed" points="42.94359,208.56922 46.79359,215.56922 58.09359,215.56922 61.94359,208.56922"/>
+  <polygon fill="#f3f3ed" points="65.69359,206.40416 73.68077,206.56996 79.33077,196.78387 75.19359,189.94967"/>
+  <polygon fill="#f3f3ed" points="75.19359,185.61955 79.33077,178.78535 73.68077,168.99926 65.69359,169.16506"/>
+  <polygon fill="#f3f3ed" points="39.19359,169.16506 31.20641,168.99926 25.55641,178.78535 29.69359,185.61955"/>
+  <polygon fill="#f3f3ed" points="61.94359,109 58.09359,102 46.79359,102 42.94359,109"/>
+  <polygon fill="#f3f3ed" points="40.44359,111.5 33.44359,115.35 33.44359,160.65 40.44359,164.5"/>
+  <polygon fill="#f3f3ed" points="85.94359,109 82.09359,102 70.79359,102 66.94359,109"/>
+  <polygon fill="#f3f3ed" points="109.94359,109 106.09359,102 94.79359,102 90.94359,109"/>
+  <polygon fill="#f3f3ed" points="157.94359,109 154.09359,102 142.79359,102 138.94359,109"/>
+  <polygon fill="#f3f3ed" points="181.94359,109 178.09359,102 166.79359,102 162.94359,109"/>
+  <polyline class="fold" points="64.44359,167 40.44359,167"/>
+  <polyline class="fold" points="64.44359,167 64.44359,109"/>
+  <polyline class="fold" points="88.44359,167 88.44359,109"/>
+  <polyline class="fold" points="112.44359,167 112.44359,109"/>
+  <polyline class="fold" points="136.44359,167 136.44359,109"/>
+  <polyline class="fold" points="136.44359,109 112.44359,109"/>
+  <polyline class="fold" points="160.44359,167 160.44359,109"/>
+  <polyline class="cut" points="28.44359,187.78461 29.69359,189.94967 25.55641,196.78387 31.20641,206.56996 39.19359,206.40416 40.44359,208.56922"/>
+  <polyline class="fold" points="29.69359,189.94967 39.19359,206.40416"/>
+  <text class="seam" x="31.4125" y="199.92691">A</text>
+  <polyline class="cut" points="136.44359,167 160.44359,167"/>
+  <text class="seam" x="148.44359" y="163.5">A</text>
+  <polyline class="cut" points="40.44359,208.56922 42.94359,208.56922 46.79359,215.56922 58.09359,215.56922 61.94359,208.56922 64.44359,208.56922"/>
+  <polyline class="fold" points="42.94359,208.56922 61.94359,208.56922"/>
+  <text class="seam" x="52.44359" y="212.06922">B</text>
+  <polyline class="cut" points="112.44359,167 136.44359,167"/>
+  <text class="seam" x="124.44359" y="163.5">B</text>
+  <polyline class="cut" points="64.44359,208.56922 65.69359,206.40416 73.68077,206.56996 79.33077,196.78387 75.19359,189.94967 76.44359,187.78461"/>
+  <polyline class="fold" points="65.69359,206.40416 75.19359,189.94967"/>
+  <text class="seam" x="73.47468" y="199.92691">C</text>
+  <polyline class="cut" points="88.44359,167 112.44359,167"/>
+  <text class="seam" x="100.44359" y="163.5">C</text>
+  <polyline class="cut" points="76.44359,187.78461 75.19359,185.61955 79.33077,178.78535 73.68077,168.99926 65.69359,169.16506 64.44359,167"/>
+  <polyline class="fold" points="75.19359,185.61955 65.69359,169.16506"/>
+  <text class="seam" x="73.47468" y="175.6423">D</text>
+  <polyline class="cut" points="64.44359,167 88.44359,167"/>
+  <text class="seam" x="76.44359" y="163.5">D</text>
+  <polyline class="cut" points="40.44359,167 39.19359,169.16506 31.20641,168.99926 25.55641,178.78535 29.69359,185.61955 28.44359,187.78461"/>
+  <polyline class="fold" points="39.19359,169.16506 29.69359,185.61955"/>
+  <text class="seam" x="31.4125" y="175.6423">E</text>
+  <polyline class="cut" points="160.44359,167 184.44359,167"/>
+  <text class="seam" x="172.44359" y="163.5">E</text>
+  <polyline class="cut" points="64.44359,109 61.94359,109 58.09359,102 46.79359,102 42.94359,109 40.44359,109"/>
+  <polyline class="fold" points="61.94359,109 42.94359,109"/>
+  <text class="seam" x="52.44359" y="105.5">F</text>
+  <polyline class="cut" points="136.44359,67.43078 112.44359,67.43078"/>
+  <text class="seam" x="124.44359" y="70.93078">F</text>
+  <polyline class="cut" points="40.44359,109 40.44359,111.5 33.44359,115.35 33.44359,160.65 40.44359,164.5 40.44359,167"/>
+  <polyline class="fold" points="40.44359,111.5 40.44359,164.5"/>
+  <text class="seam" x="36.94359" y="138">G</text>
+  <polyline class="cut" points="184.44359,167 184.44359,109"/>
+  <text class="seam" x="180.94359" y="138">G</text>
+  <polyline class="cut" points="88.44359,109 85.94359,109 82.09359,102 70.79359,102 66.94359,109 64.44359,109"/>
+  <polyline class="fold" points="85.94359,109 66.94359,109"/>
+  <text class="seam" x="76.44359" y="105.5">H</text>
+  <polyline class="cut" points="112.44359,67.43078 100.44359,88.21539"/>
+  <text class="seam" x="109.47468" y="79.57309">H</text>
+  <polyline class="cut" points="112.44359,109 109.94359,109 106.09359,102 94.79359,102 90.94359,109 88.44359,109"/>
+  <polyline class="fold" points="109.94359,109 90.94359,109"/>
+  <text class="seam" x="100.44359" y="105.5">I</text>
+  <polyline class="cut" points="100.44359,88.21539 112.44359,109"/>
+  <text class="seam" x="109.47468" y="96.8577">I</text>
+  <polyline class="cut" points="160.44359,109 157.94359,109 154.09359,102 142.79359,102 138.94359,109 136.44359,109"/>
+  <polyline class="fold" points="157.94359,109 138.94359,109"/>
+  <text class="seam" x="148.44359" y="105.5">J</text>
+  <polyline class="cut" points="136.44359,109 148.44359,88.21539"/>
+  <text class="seam" x="139.4125" y="96.8577">J</text>
+  <polyline class="cut" points="184.44359,109 181.94359,109 178.09359,102 166.79359,102 162.94359,109 160.44359,109"/>
+  <polyline class="fold" points="181.94359,109 162.94359,109"/>
+  <text class="seam" x="172.44359" y="105.5">K</text>
+  <polyline class="cut" points="148.44359,88.21539 136.44359,67.43078"/>
+  <text class="seam" x="139.4125" y="79.57309">K</text>
+  <text class="label" x="52.44359" y="187.78461">Base</text>
+  <text class="label" x="52.44359" y="138">Wall 1</text>
+  <text class="label" x="76.44359" y="138">Wall 2</text>
+  <text class="label" x="100.44359" y="138">Wall 3</text>
+  <text class="label" x="124.44359" y="138">Wall 4</text>
+  <text class="label" x="148.44359" y="138">Wall 5</text>
+  <text class="label" x="172.44359" y="138">Wall 6</text>
+  <text class="label" x="124.44359" y="88.21539">Top</text>
+  <path class="cut" d="M13 251h10"/>
+  <text x="26" y="252" font-size="3.3">Cut</text>
+  <path class="fold" d="M49 251h10"/>
+  <text x="62" y="252" font-size="3.3">Score and fold</text>
+  <text x="113" y="252" font-size="3.3">Match each glue tab to its letter.</text>
+  <text x="13" y="265" font-size="3.3">Wrap the wall strip and glue its vertical seam. Close the base and top last.</text>
+  <path class="cut" d="M13 282v-3h50v3"/>
+  <text x="67" y="280.5" font-size="3">50 mm</text>
+</svg>

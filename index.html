@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three printable tabletop terrain patterns and their matching 3D models.">
+<link rel="icon" href="data:,">
+<title>Paper Model Studio · Terrain kit</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #22352d;
+    --muted: #4d6055;
+    --accent: #285747;
+    --line: #d4dbd0;
+    --paper: #f7f5ee;
+    --card: #fffdf8;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  h1, h2, h3, p, figure { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .layout { max-width: 1120px; width: calc(100% - 48px); margin-inline: auto; }
+  header { border-bottom: 1px solid var(--line); }
+  header .layout { padding-block: 16px; font-weight: 700; }
+  main { padding-block: 34px 44px; }
+  h1, h2, h3 { font-family: Charter, Georgia, serif; line-height: 1.1; }
+  h1 { font-size: clamp(42px, 5.8vw, 72px); letter-spacing: -.047em; }
+  h2 { font-size: 32px; letter-spacing: -.028em; }
+  h3 { font-size: 25px; letter-spacing: -.022em; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: 30px; align-items: center; }
+  .hero p { max-width: 31ch; margin-block: 12px 18px; color: var(--muted); }
+  .hero img { display: block; width: 100%; height: auto; border-radius: 11px; }
+  figcaption { margin-top: 5px; color: var(--muted); font-size: .75rem; }
+  .primary { display: inline-block; background: var(--accent); color: white; padding: 10px 14px; border-radius: 7px; font-weight: 650; text-decoration: none; }
+  .primary:hover { background: #183f32; }
+  .library { margin-top: 35px; }
+  .library > p { margin-block: 7px 16px; color: var(--muted); }
+  .models { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+  article { display: flex; flex-direction: column; min-width: 0; padding: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .sheet { display: grid; place-items: center; padding: 12px; background: #eef0e8; border-radius: 6px; margin-bottom: 13px; }
+  .sheet img { width: auto; height: 156px; border: 1px solid var(--line); }
+  .sheet:hover img { border-color: var(--accent); }
+  .dimensions { color: var(--muted); font: .82rem/1.4 ui-monospace, monospace; margin-top: 5px; }
+  .assembly { margin: 10px 0 13px; font-size: .88rem; }
+  .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px 13px; }
+  .links a { font-size: .84rem; font-weight: 650; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .hero { gap: 19px; }
+    .models { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 540px) {
+    .layout { width: calc(100% - 28px); }
+    main { padding-top: 20px; }
+    .hero, .models { grid-template-columns: 1fr; }
+    .library { margin-top: 27px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="layout">Paper Model Studio</div></header>
+<main class="layout">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">Tabletop terrain kit</h1>
+      <p>Three cardstock models with printable nets, glue tabs, and matching 3D files.</p>
+      <a class="primary" href="fold.html?shape=house">Watch a model fold</a>
+    </div>
+    <figure>
+      <img src="assets/terrain-concept.png" alt="Concept artwork of an olive supply crate, a cream workshop with a terracotta roof, and a blue hexagonal lookout" width="1536" height="1024">
+      <figcaption>AI-generated concept artwork</figcaption>
+    </figure>
+  </section>
+  <section class="library" aria-labelledby="library-title">
+    <h2 id="library-title">Patterns and models</h2>
+    <p>Print at actual size on A4 and measure the 50 mm scale bar before cutting.</p>
+    <div class="models">
+      <article>
+        <a class="sheet" href="assets/patterns/supply-crate.svg"><img src="assets/patterns/supply-crate.svg" alt="Open the supply crate cutting pattern"></a>
+        <h3>Supply crate</h3>
+        <p class="dimensions">40 × 40 × 40 mm</p>
+        <p class="assembly">Raise four square walls and close the lid.</p>
+        <div class="links">
+          <a download href="assets/patterns/supply-crate.svg">SVG pattern</a>
+          <a download href="assets/models/supply-crate.obj">3D OBJ</a>
+          <a href="fold.html?shape=cube">Fold in 3D</a>
+        </div>
+      </article>
+      <article>
+        <a class="sheet" href="assets/patterns/gabled-workshop.svg"><img src="assets/patterns/gabled-workshop.svg" alt="Open the gabled workshop cutting pattern"></a>
+        <h3>Gabled workshop</h3>
+        <p class="dimensions">40 × 48 × 46 mm</p>
+        <p class="assembly">Raise the walls and close two roof panels at the ridge.</p>
+        <div class="links">
+          <a download href="assets/patterns/gabled-workshop.svg">SVG pattern</a>
+          <a download href="assets/models/gabled-workshop.obj">3D OBJ</a>
+          <a href="fold.html?shape=house">Fold in 3D</a>
+        </div>
+      </article>
+      <article>
+        <a class="sheet" href="assets/patterns/hex-lookout.svg"><img src="assets/patterns/hex-lookout.svg" alt="Open the hexagonal lookout cutting pattern"></a>
+        <h3>Hexagonal lookout</h3>
+        <p class="dimensions">48 × 41.57 × 58 mm</p>
+        <p class="assembly">Wrap a six-panel wall strip and attach the hexagonal caps.</p>
+        <div class="links">
+          <a download href="assets/patterns/hex-lookout.svg">SVG pattern</a>
+          <a download href="assets/models/hex-lookout.obj">3D OBJ</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
