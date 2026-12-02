@@ -16,6 +16,10 @@ The interactive demo covers the crate and workshop. The three OBJ files describe
 
 The files model ideal folded surfaces. Cardstock thickness and glue clearance have yet to be checked with a physical build.
 
+## Irregular mesh fixture
+
+[Trail Dog](assets/mesh-examples/trail-dog/README.md) has a single continuous surface, with four legs, two pointed ears, a muzzle, and a tapered tail. The fixture includes the [OBJ](assets/mesh-examples/trail-dog/trail-dog.obj), [materials](assets/mesh-examples/trail-dog/trail-dog.mtl), two geometry previews, and a generated photo-style reference. It is a mesh input for the future unfolding engine.
+
 ## Regenerate the files
 
 The Python standard library is sufficient. Both the SVG nets and OBJ meshes come from the same face geometry. The builder unfolds each face around its selected hinge and places one glue tab at every cut seam.
@@ -23,6 +27,8 @@ The Python standard library is sufficient. Both the SVG nets and OBJ meshes come
 ```sh
 python3 build_assets.py
 python3 build_assets.py --check
+python3 build_mesh_examples.py
+python3 build_mesh_examples.py --check
 python3 -m unittest discover -s tests
 ```
 

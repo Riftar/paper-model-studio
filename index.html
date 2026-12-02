@@ -49,6 +49,10 @@
   .assembly { margin: 10px 0 13px; font-size: .88rem; }
   .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px 13px; }
   .links a { font-size: .84rem; font-weight: 650; text-underline-offset: 3px; }
+  .mesh-fixture { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+  .mesh-fixture figure { min-width: 0; }
+  .mesh-fixture img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .mesh-fixture .mesh-image { background: #eef0e8; aspect-ratio: 3 / 2; object-fit: contain; }
   @media (max-width: 760px) {
     .hero { gap: 19px; }
     .models { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -57,6 +61,7 @@
     .layout { width: calc(100% - 28px); }
     main { padding-top: 20px; }
     .hero, .models { grid-template-columns: 1fr; }
+    .mesh-fixture { grid-template-columns: 1fr; }
     .library { margin-top: 27px; }
   }
 </style>
@@ -112,6 +117,27 @@
         </div>
       </article>
     </div>
+  </section>
+  <section class="library" aria-labelledby="mesh-fixture-title">
+    <h2 id="mesh-fixture-title">Irregular mesh fixture</h2>
+    <p>Trail Dog has four legs, pointed ears, and a tapered tail on one closed surface. Use its 316 triangles to test the unfolding engine.</p>
+    <article>
+      <div class="mesh-fixture">
+        <figure>
+          <a href="assets/mesh-examples/trail-dog/reference.jpg"><img loading="lazy" src="assets/mesh-examples/trail-dog/reference.jpg" alt="Photo-style reference of a faceted wooden dog on a studio table" width="1536" height="1024"></a>
+          <figcaption>Generated photo reference</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/mesh-examples/trail-dog/three-quarter.svg"><img class="mesh-image" src="assets/mesh-examples/trail-dog/three-quarter.svg" alt="Three-quarter projection of the actual Trail Dog OBJ mesh"></a>
+          <figcaption>Mesh preview</figcaption>
+        </figure>
+      </div>
+      <div class="links">
+        <a href="assets/mesh-examples/trail-dog/trail-dog.obj" download>3D OBJ</a>
+        <a href="assets/mesh-examples/trail-dog/trail-dog.mtl" download>OBJ materials</a>
+        <a href="assets/mesh-examples/trail-dog/profile.svg">Side view</a>
+      </div>
+    </article>
   </section>
 </main>
 </body>
